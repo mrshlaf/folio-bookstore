@@ -2,7 +2,7 @@
 
 Folio is a MongoDB bookstore catalog. A background worker promotes frequently used books into a hot shelf. Category summaries are precomputed so catalog pages can read them directly.
 
-In the [direct query benchmark](backend/compare_neon.py), fetching a book and calculating its rating took 18.05 ms on MongoDB Atlas versus 509.63 ms for the Neon PostgreSQL join. The 28.2? ratio applies to that query and those deployments. The k6 concurrency instructions cover a separate workload.
+In the [direct query benchmark](backend/compare_neon.py), fetching a book and calculating its rating took 18.05 ms on MongoDB Atlas versus 509.63 ms for the Neon PostgreSQL join. The 28.2? ratio applies to that query and those deployments. The comparison script seeds a small fixture of 5 users, 3 books, and 10 ratings. It times the selected read directly, without a concurrent load or a p95 calculation.
 
 [Benchmark chart](images/benchmark_results.png) ? [Case study](https://www.marshaal.cv/works/folio)
 
@@ -221,6 +221,8 @@ backend/
 ---
 
 ### **Langkah 4: Menjalankan Uji Perbandingan Performa (Python)**
+
+Gunakan basis data pengujian yang bisa dihapus. Skrip benchmark membuat ulang tabel dan menjalankan pengujian penghapusan.
 Untuk menjalankan ulang simulasi benchmarking MongoDB Atlas vs Neon SQL:
 1. Pastikan Anda telah menginstal compiler Python 3.
 2. Di dalam direktori `backend/`, pasang modul penghubung database yang dibutuhkan Python:
@@ -235,17 +237,9 @@ Untuk menjalankan ulang simulasi benchmarking MongoDB Atlas vs Neon SQL:
 
 ---
 
-### **Langkah 5: Menjalankan Load Testing Konkurensi (k6)**
-Untuk mensimulasikan beban puncak (load spike) oleh puluhan pengguna bersamaan:
-1. Pastikan program k6 sudah terpasang dan Anda telah membuka terminal baru.
-2. Pastikan server backend sedang aktif berjalan di Port 5000.
-3. Jalankan perintah berikut di direktori `backend/`:
-   ```powershell
-   k6 run load_test.js
-   ```
-   *k6 akan secara bertahap meningkatkan trafik hingga 20 virtual users aktif untuk menguji performa endpoint Materialized Views vs Search dinamis Anda.*
+### Load test terpisah
 
----
+Catatan proyek menyebut skenario hingga 20 virtual users untuk membandingkan endpoint katalog dan pencarian. Skrip k6 dan hasil persentilnya belum tersedia di repo ini. Angka di bagian benchmark berasal dari perbandingan kueri langsung.
 
 ## Identitas Anggota Kelompok 5 - SBD Pagi
 | Nama Lengkap | NPM | Peran & Tanggung Jawab Teknis |
