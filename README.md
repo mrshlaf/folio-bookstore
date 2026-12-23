@@ -1,14 +1,10 @@
-# Folio - Tiered Dynamic Bookstore Catalog
+# Folio
 
-[![Database](https://img.shields.io/badge/Database-MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![Backend](https://img.shields.io/badge/Backend-Express.js-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
-[![Frontend](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![Language](https://img.shields.io/badge/Language-JavaScript%20%2B%20Python-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/)
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+Folio is a MongoDB bookstore catalog. A background worker promotes frequently used books into a hot shelf. Category summaries are precomputed so catalog pages can read them directly.
 
-**[Live Demo Folio (Vercel)](https://folio-mini-project.vercel.app/)**
+In the [direct query benchmark](backend/compare_neon.py), fetching a book and calculating its rating took 18.05 ms on MongoDB Atlas versus 509.63 ms for the Neon PostgreSQL join. The 28.2? ratio applies to that query and those deployments. The k6 concurrency instructions cover a separate workload.
 
-**[Presentasi Proyek (PDF)](PPT_Folio_MiniProject_SBD5_Pagi.pdf)**
+[Benchmark chart](images/benchmark_results.png) ? [Case study](https://www.marshaal.cv/works/folio)
 
 ## Dokumentasi Lengkap
 Untuk pemahaman yang lebih komprehensif mengenai proyek ini, silakan baca dokumen pendukung yang tersedia pada folder `docs/`:
